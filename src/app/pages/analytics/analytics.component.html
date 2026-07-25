@@ -1,0 +1,71 @@
+<header class="page-head">
+  <div>
+    <span class="eyebrow mono">Dashboard / Analytics</span>
+    <h1>Visits and conversion trends</h1>
+    <p class="sub">Comparing traffic against conversions over the last 7 months.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn ghost">This month</button>
+    <button class="btn solid">Download CSV</button>
+  </div>
+</header>
+
+<section class="panel line-card">
+  <div class="card-head">
+    <h3>Visits vs. conversions</h3>
+    <div class="legend">
+      <span><i class="dot cyan"></i> Visits</span>
+      <span><i class="dot amber"></i> Conversions</span>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 600 220" class="line-chart" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="areaA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7c6bff" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#7c6bff" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <line *ngFor="let i of [1,2,3,4]" x1="0" [attr.x2]="600" [attr.y1]="i * 44" [attr.y2]="i * 44" class="grid-line" />
+    <path [attr.d]="areaPath(seriesA)" fill="url(#areaA)" stroke="none" />
+    <path [attr.d]="linePath(seriesA)" fill="none" stroke="var(--signal-cyan)" stroke-width="2.5" stroke-linecap="round" />
+    <path [attr.d]="linePath(seriesB)" fill="none" stroke="var(--signal-amber)" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+  </svg>
+  <div class="x-axis mono">
+    <span *ngFor="let m of months">{{ m }}</span>
+  </div>
+</section>
+
+<section class="panel channel-card">
+  <div class="card-head">
+    <h3>Performance by channel</h3>
+    <span class="mono muted">Last 30 days</span>
+  </div>
+
+  <table class="channel-table">
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th>Visits</th>
+        <th>Conv. rate</th>
+        <th>Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of channels">
+        <td>
+          <span class="dot" [style.background]="c.color"></span>
+          {{ c.name }}
+        </td>
+        <td class="mono">{{ c.visits | number }}</td>
+        <td class="mono">{{ c.conversion }}</td>
+        <td>
+          <div class="share-bar">
+            <div class="share-fill" [style.width.%]="c.share" [style.background]="c.color"></div>
+          </div>
+          <span class="mono muted share-num">{{ c.share }}%</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

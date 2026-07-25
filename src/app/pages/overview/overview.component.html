@@ -1,0 +1,96 @@
+<header class="page-head">
+  <div>
+    <span class="eyebrow mono">Dashboard / Overview</span>
+    <h1>Good morning, Omnia waigeh</h1>
+    <p class="sub">Here's what's happened since your last visit.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn ghost">Export report</button>
+    <button class="btn solid">+ Add item</button>
+  </div>
+</header>
+
+<section class="hero panel">
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="hero-body">
+    <div class="hero-copy">
+      <span class="hero-tag mono">This month</span>
+      <h2>Revenue is up 12.4% vs last month</h2>
+      <p>Keep an eye on the support queue — it's trending up faster than usual.</p>
+    </div>
+    <div class="hero-figure">
+      <svg viewBox="0 0 220 90" class="hero-chart" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c6bff" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#7c6bff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0,70 L20,60 L40,64 L60,45 L80,50 L100,32 L120,38 L140,20 L160,26 L180,10 L200,16 L220,4 L220,90 L0,90 Z" fill="url(#heroFill)" />
+        <path d="M0,70 L20,60 L40,64 L60,45 L80,50 L100,32 L120,38 L140,20 L160,26 L180,10 L200,16 L220,4" fill="none" stroke="#7c6bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="kpi-grid">
+  <div class="panel kpi" *ngFor="let k of kpis">
+    <div class="kpi-top">
+      <span class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path [attr.d]="k.icon" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="kpi-delta" [class.down]="!k.positive">{{ k.delta }}</span>
+    </div>
+    <div class="kpi-value">{{ k.value }}</div>
+    <div class="kpi-label">{{ k.label }}</div>
+    <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none">
+      <defs>
+        <linearGradient [attr.id]="'spark-' + k.label" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" [attr.stop-color]="k.positive ? '#7c6bff' : '#ffb020'" stop-opacity="0.35" />
+          <stop offset="100%" [attr.stop-color]="k.positive ? '#7c6bff' : '#ffb020'" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path [attr.d]="sparklineArea(k.series)" [attr.fill]="'url(#spark-' + k.label + ')'" stroke="none" />
+      <path [attr.d]="sparklinePath(k.series)" fill="none" [attr.stroke]="k.positive ? 'var(--signal-cyan)' : 'var(--signal-amber)'" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </div>
+</section>
+
+<section class="grid-two">
+  <div class="panel chart-card">
+    <div class="card-head">
+      <h3>Weekly activity</h3>
+      <span class="mono muted">Last 7 days</span>
+    </div>
+    <div class="bars">
+      <div class="bar-col" *ngFor="let b of weeklyBars">
+        <div class="bar" [style.height.%]="(b.value / maxBar) * 100">
+          <span class="bar-tip mono">{{ b.value }}</span>
+        </div>
+        <span class="bar-label">{{ b.day }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel activity-card">
+    <div class="card-head">
+      <h3>Event log</h3>
+      <span class="mono muted">Live</span>
+    </div>
+    <ul class="activity-list">
+      <li *ngFor="let a of activity">
+        <span class="tag" [ngClass]="{
+          success: a.tag === 'success',
+          warn: a.tag === 'warning',
+          info: a.tag === 'info'
+        }"></span>
+        <div class="activity-body">
+          <p>{{ a.text }}</p>
+          <span class="mono muted">{{ a.time }}</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

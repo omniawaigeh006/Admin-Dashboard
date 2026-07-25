@@ -1,0 +1,59 @@
+<header class="page-head">
+  <div>
+    <span class="eyebrow mono">Dashboard / Users</span>
+    <h1>User management</h1>
+    <p class="sub">{{ filtered.length }} of {{ users.length }} users</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn solid">+ Invite user</button>
+  </div>
+</header>
+
+<section class="panel users-card">
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search"
+      placeholder="Search by name, email, or role..."
+      [(ngModel)]="search"
+    />
+  </div>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of filtered">
+        <td>
+          <div class="user-cell">
+            <span class="avatar"><span>{{ initials(u.name) }}</span></span>
+            <div>
+              <div class="u-name">{{ u.name }}</div>
+              <div class="u-email mono muted">{{ u.email }}</div>
+            </div>
+          </div>
+        </td>
+        <td>{{ u.role }}</td>
+        <td>
+          <span class="badge" [ngClass]="{
+            active: u.status === 'Active',
+            review: u.status === 'In review',
+            blocked: u.status === 'Suspended'
+          }">{{ u.status }}</span>
+        </td>
+        <td class="mono muted">{{ u.joined }}</td>
+        <td class="row-actions">⋯</td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="5" class="empty">No users match your search.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

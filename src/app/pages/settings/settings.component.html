@@ -1,0 +1,62 @@
+<header class="page-head">
+  <div>
+    <span class="eyebrow mono">Dashboard / Settings</span>
+    <h1>Account settings</h1>
+    <p class="sub">Manage your personal details and notification preferences.</p>
+  </div>
+</header>
+
+<section class="grid-two">
+  <div class="panel form-card">
+    <div class="card-head">
+      <h3>Profile</h3>
+    </div>
+
+    <label class="field">
+      <span>Full name</span>
+      <input type="text" [(ngModel)]="fullName" />
+    </label>
+
+    <label class="field">
+      <span>Email address</span>
+      <input type="email" [(ngModel)]="email" />
+    </label>
+
+    <label class="field">
+      <span>Timezone</span>
+      <select [(ngModel)]="timezone">
+        <option>GMT+2 Cairo</option>
+        <option>GMT+3 Riyadh</option>
+        <option>GMT+4 Dubai</option>
+        <option>GMT+0 London</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn solid" (click)="save()">Save changes</button>
+      <span class="saved-note mono" *ngIf="saved">Saved ✓</span>
+    </div>
+  </div>
+
+  <div class="panel toggles-card">
+    <div class="card-head">
+      <h3>Notifications & security</h3>
+    </div>
+    <ul class="toggle-list">
+      <li *ngFor="let t of toggles">
+        <div>
+          <div class="t-label">{{ t.label }}</div>
+          <div class="t-desc muted">{{ t.desc }}</div>
+        </div>
+        <button
+          class="switch"
+          [class.on]="t.enabled"
+          (click)="t.enabled = !t.enabled"
+          [attr.aria-pressed]="t.enabled"
+        >
+          <span class="knob"></span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>

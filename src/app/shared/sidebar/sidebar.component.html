@@ -1,0 +1,40 @@
+<aside class="rail">
+  <div class="brand">
+    <span class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <div class="brand-text">
+      <strong>SIGNAL ROOM</strong>
+      <small class="mono">v1.0 · live</small>
+    </div>
+  </div>
+
+  <nav>
+    <a
+      *ngFor="let item of items"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path [attr.d]="item.icon" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="labels">
+        <span class="label">{{ item.label }}</span>
+        <span class="hint mono">{{ item.hint }}</span>
+      </span>
+    </a>
+  </nav>
+
+  <div class="rail-footer">
+    <div class="usage-label">
+      <span>Plan usage</span>
+      <span class="mono">68%</span>
+    </div>
+    <div class="usage-bar">
+      <div class="usage-fill"></div>
+    </div>
+  </div>
+</aside>
